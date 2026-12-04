@@ -19,7 +19,7 @@ namespace CyberBotEscape.Core
 
         [Header("Player Defaults")]
         // The player's health is set to this value at the start of a run
-        [SerializeField] private int maxHealth = 3;
+        [SerializeField] private int maxHealth = 100;
 
         // Variables used to keep track of the player's current progress
         public int CurrentLevelIndex { get; private set; } = 1;
