@@ -25,10 +25,22 @@ namespace CyberBotEscape.Player
         [SerializeField] private TouchButton leftButton;
         [SerializeField] private TouchButton rightButton;
         [SerializeField] private TouchButton jumpButton;
+        [SerializeField] private TouchButton shootButton;
+
+        [Header("Shooting")]
+        // Prefab spawned when the player shoots
+        [SerializeField] private GameObject projectilePrefab;
+        // Optional spawn point for projectiles
+        [SerializeField] private Transform firePoint;
+        // Minimum seconds between shots
+        [SerializeField] private float fireCooldown = 0.25f;
 
         // These variables store the Rigidbody and the player's current input
         private Rigidbody2D rb;
+        private SpriteRenderer spriteRenderer;
         private float moveInput;
+        private int facingDirection = 1;
+        private float nextFireTime;
         private bool isGrounded;
         private bool wasJumpPressed;
 
@@ -36,6 +48,7 @@ namespace CyberBotEscape.Player
         {
             // Get the Rigidbody2D attached to this player
             rb = GetComponent<Rigidbody2D>();
+            spriteRenderer = GetComponent<SpriteRenderer>();
             // Stop the player from rotating sideways or falling over
             rb.freezeRotation = true;
         }
@@ -52,6 +65,18 @@ namespace CyberBotEscape.Player
             // Get keyboard movement from the arrow keys or A and D keys
             float keyMove = Input.GetAxisRaw("Horizontal");
             moveInput = touchMove != 0f ? touchMove : keyMove;
+
+            // Update facing direction based on movement
+            if (moveInput > 0.01f)
+            {
+                facingDirection = 1;
+                if (spriteRenderer != null) spriteRenderer.flipX = false;
+            }
+            else if (moveInput < -0.01f)
+            {
+                facingDirection = -1;
+                if (spriteRenderer != null) spriteRenderer.flipX = true;
+            }
 
             // Choose the ground check position
             Vector2 checkPos = groundCheck != null
@@ -74,6 +99,13 @@ namespace CyberBotEscape.Player
             {
                 Jump();
             }
+
+            // Shoot in the direction the player is facing when pressing E or the shoot touch button
+            bool touchShoot = shootButton != null && shootButton.IsPressed;
+            if ((Input.GetKeyDown(KeyCode.E) || touchShoot) && Time.time >= nextFireTime)
+            {
+                Shoot();
+            }
         }
 
         private void FixedUpdate()
@@ -86,6 +118,24 @@ namespace CyberBotEscape.Player
         private void Jump()
         {
             rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+        }
+
+        // Spawn a projectile moving in the direction the player is facing
+        private void Shoot()
+        {
+            if (projectilePrefab == null) return;
+
+            nextFireTime = Time.time + fireCooldown;
+            Vector3 spawnPos = firePoint != null
+                ? firePoint.position
+                : transform.position + Vector3.right * facingDirection * 0.6f;
+
+            GameObject obj = Instantiate(projectilePrefab, spawnPos, Quaternion.identity);
+            Projectile projectile = obj.GetComponent<Projectile>();
+            if (projectile != null)
+            {
+                projectile.Initialize(new Vector2(facingDirection, 0f), gameObject);
+            }
         }
 
         // Check for colliders inside the ground check circle
