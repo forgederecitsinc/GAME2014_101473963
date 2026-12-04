@@ -120,6 +120,15 @@ namespace CyberBotEscape.Player
             rb.velocity = new Vector2(rb.velocity.x, jumpForce);
         }
 
+        // Assign mobile touch buttons at runtime
+        public void SetTouchControls(TouchButton left, TouchButton right, TouchButton jump, TouchButton shoot)
+        {
+            leftButton = left;
+            rightButton = right;
+            jumpButton = jump;
+            shootButton = shoot;
+        }
+
         // Spawn a projectile moving in the direction the player is facing
         private void Shoot()
         {
