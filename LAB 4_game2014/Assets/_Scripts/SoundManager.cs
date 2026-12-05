@@ -60,13 +60,18 @@ public class SoundManager : MonoBehaviour
     // Start the configured background track when the scene starts.
     private void Start()
     {
+        Debug.Log($"[SoundManager] Start - AudioListener.pause={AudioListener.pause}, bgmClip={(bgmClip != null ? bgmClip.name : "NULL")}");
         PlayMusic(bgmClip);
     }
 
     // Play a music clip unless it is missing or already playing.
     public void PlayMusic(AudioClip clip)
     {
-        if (clip == null || musicSource == null) return;
+        if (clip == null || musicSource == null)
+        {
+            Debug.LogWarning("[SoundManager] PlayMusic skipped: clip or musicSource is null.");
+            return;
+        }
 
         if (musicSource.clip == clip && musicSource.isPlaying) return;
 
@@ -74,14 +79,20 @@ public class SoundManager : MonoBehaviour
         musicSource.volume = musicVolume;
         musicSource.loop = true;
         musicSource.Play();
+        Debug.Log($"[SoundManager] Playing music: {clip.name} (volume={musicVolume}, isPlaying={musicSource.isPlaying})");
     }
 
     // Play a sound effect once, scaled by the supplied volume factor.
     public void PlaySFX(AudioClip clip, float volumeScale = 1f)
     {
-        if (clip == null || sfxSource == null) return;
+        if (clip == null || sfxSource == null)
+        {
+            Debug.LogWarning("[SoundManager] PlaySFX skipped: clip or sfxSource is null.");
+            return;
+        }
 
         sfxSource.PlayOneShot(clip, sfxVolume * volumeScale);
+        Debug.Log($"[SoundManager] Playing SFX: {clip.name}");
     }
 
     // Play the sound assigned to the matching gameplay event.
