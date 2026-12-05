@@ -1,4 +1,5 @@
 using UnityEngine;
+using CyberBotEscape.Core;
 
 namespace CyberBotEscape.Player
 {
@@ -50,6 +51,12 @@ namespace CyberBotEscape.Player
             if (other.gameObject == owner || other.isTrigger)
             {
                 return;
+            }
+
+            IDamageable target = other.GetComponent<IDamageable>();
+            if (target != null)
+            {
+                target.TakeDamage(damage);
             }
 
             Destroy(gameObject);
