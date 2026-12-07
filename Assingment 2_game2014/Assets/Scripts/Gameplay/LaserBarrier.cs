@@ -24,6 +24,12 @@ namespace CyberBotEscape.Gameplay
 
         private void Awake()
         {
+            Collider2D col = GetComponent<Collider2D>();
+            if (col != null)
+            {
+                col.isTrigger = true;
+            }
+
             spriteRenderer = GetComponent<SpriteRenderer>();
             if (spriteRenderer != null)
             {
