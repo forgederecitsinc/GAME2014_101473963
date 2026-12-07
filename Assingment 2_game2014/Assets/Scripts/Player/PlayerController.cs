@@ -61,7 +61,7 @@ namespace CyberBotEscape.Player
         // The game ignores damage until this time is reached
         private float invulnerableUntil;
         // Used as a backup health value when no GameManager is present
-        [SerializeField] private int localMaxHealth = 3;
+        [SerializeField] private int localMaxHealth = 100;
         private int localHealth;
 
         // Let other scripts read the player's current health
@@ -175,14 +175,20 @@ namespace CyberBotEscape.Player
         }
 
         // Apply damage, knockback, and brief invulnerability when hit
-        public void TakeDamage(int amount, Vector2 sourcePosition)
+        public void TakeDamage(int amount, Vector2 sourcePosition, bool applyKnockback = true, bool ignoreInvulnerability = false)
         {
-            if (amount <= 0 || Time.time < invulnerableUntil) return;
+            if (amount <= 0 || (!ignoreInvulnerability && Time.time < invulnerableUntil)) return;
 
-            invulnerableUntil = Time.time + invulnerabilityDuration;
+            if (!ignoreInvulnerability)
+            {
+                invulnerableUntil = Time.time + invulnerabilityDuration;
+            }
 
-            float pushDir = transform.position.x >= sourcePosition.x ? 1f : -1f;
-            rb.velocity = new Vector2(pushDir * knockbackForce.x, knockbackForce.y);
+            if (applyKnockback)
+            {
+                float pushDir = transform.position.x >= sourcePosition.x ? 1f : -1f;
+                rb.velocity = new Vector2(pushDir * knockbackForce.x, knockbackForce.y);
+            }
 
             if (spriteRenderer != null)
             {

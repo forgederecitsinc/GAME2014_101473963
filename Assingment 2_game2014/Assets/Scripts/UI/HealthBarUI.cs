@@ -33,7 +33,7 @@ namespace CyberBotEscape.UI
                 else
                 {
                     // Use a default full health value if no GameManager or Player exists
-                    UpdateHealth(3, 3);
+                    UpdateHealth(100, 100);
                 }
             }
         }
