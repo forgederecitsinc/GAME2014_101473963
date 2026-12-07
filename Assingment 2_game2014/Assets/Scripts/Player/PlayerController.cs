@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -60,7 +61,12 @@ namespace CyberBotEscape.Player
         // The game ignores damage until this time is reached
         private float invulnerableUntil;
         // Used as a backup health value when no GameManager is present
-        private int localHealth = 100;
+        [SerializeField] private int localMaxHealth = 3;
+        private int localHealth;
+
+        public int LocalHealth => localHealth;
+        public int LocalMaxHealth => localMaxHealth;
+        public event Action<int, int> OnHealthChanged;
         // Prevent fall damage or Game Over from being handled more than once
         private bool hasFallen;
         private bool isGrounded;
@@ -69,6 +75,7 @@ namespace CyberBotEscape.Player
 
         private void Awake()
         {
+            localHealth = localMaxHealth;
             // Get the Rigidbody2D attached to this player
             rb = GetComponent<Rigidbody2D>();
             spriteRenderer = GetComponent<SpriteRenderer>();
@@ -186,6 +193,7 @@ namespace CyberBotEscape.Player
             else
             {
                 localHealth = Mathf.Max(0, localHealth - amount);
+                OnHealthChanged?.Invoke(localHealth, localMaxHealth);
                 if (localHealth == 0)
                 {
                     SceneManager.LoadScene(SceneManager.GetActiveScene().name);
@@ -204,7 +212,8 @@ namespace CyberBotEscape.Player
             }
             else
             {
-                localHealth = Mathf.Min(100, localHealth + amount);
+                localHealth = Mathf.Min(localMaxHealth, localHealth + amount);
+                OnHealthChanged?.Invoke(localHealth, localMaxHealth);
             }
         }
 

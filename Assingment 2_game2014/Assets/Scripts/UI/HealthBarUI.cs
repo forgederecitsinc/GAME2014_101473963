@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using CyberBotEscape.Core;
+using CyberBotEscape.Player;
 
 namespace CyberBotEscape.UI
 {
@@ -9,6 +10,8 @@ namespace CyberBotEscape.UI
     {
         // The Image is filled based on the player's health
         [SerializeField] private Image fillImage;
+
+        private PlayerController localPlayer;
 
         private void OnEnable()
         {
@@ -21,8 +24,17 @@ namespace CyberBotEscape.UI
             }
             else
             {
-                // Use a default full health value if no GameManager exists
-                UpdateHealth(3, 3);
+                localPlayer = FindObjectOfType<PlayerController>();
+                if (localPlayer != null)
+                {
+                    localPlayer.OnHealthChanged += UpdateHealth;
+                    UpdateHealth(localPlayer.LocalHealth, localPlayer.LocalMaxHealth);
+                }
+                else
+                {
+                    // Use a default full health value if no GameManager or Player exists
+                    UpdateHealth(3, 3);
+                }
             }
         }
 
@@ -32,6 +44,11 @@ namespace CyberBotEscape.UI
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.OnHealthChanged -= UpdateHealth;
+            }
+
+            if (localPlayer != null)
+            {
+                localPlayer.OnHealthChanged -= UpdateHealth;
             }
         }
 
