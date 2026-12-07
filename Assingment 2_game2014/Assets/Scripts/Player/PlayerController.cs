@@ -6,7 +6,7 @@ using CyberBotEscape.Core;
 
 namespace CyberBotEscape.Player
 {
-    // This script moves the player and lets it jump
+    // This script controls the player's movement, jumping, shooting, health, and hazards
     [RequireComponent(typeof(Rigidbody2D))]
     public class PlayerController : MonoBehaviour
     {
@@ -64,8 +64,11 @@ namespace CyberBotEscape.Player
         [SerializeField] private int localMaxHealth = 3;
         private int localHealth;
 
+        // Let other scripts read the player's current health
         public int LocalHealth => localHealth;
+        // Let other scripts read the player's maximum health
         public int LocalMaxHealth => localMaxHealth;
+        // Send a message whenever the player's health changes
         public event Action<int, int> OnHealthChanged;
         // Prevent fall damage or Game Over from being handled more than once
         private bool hasFallen;
@@ -75,6 +78,7 @@ namespace CyberBotEscape.Player
 
         private void Awake()
         {
+            // Set the health when the player first loads into the level
             localHealth = localMaxHealth;
             // Get the Rigidbody2D attached to this player
             rb = GetComponent<Rigidbody2D>();
@@ -214,6 +218,21 @@ namespace CyberBotEscape.Player
             {
                 localHealth = Mathf.Min(localMaxHealth, localHealth + amount);
                 OnHealthChanged?.Invoke(localHealth, localMaxHealth);
+            }
+        }
+
+        // Instantly defeat the player (used by lethal hazards like spikes)
+        public void Kill()
+        {
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.DamagePlayer(GameManager.Instance.MaxHealth);
+            }
+            else
+            {
+                localHealth = 0;
+                OnHealthChanged?.Invoke(localHealth, localMaxHealth);
+                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
             }
         }
 
