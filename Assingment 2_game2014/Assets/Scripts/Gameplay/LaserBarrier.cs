@@ -3,10 +3,6 @@ using CyberBotEscape.Player;
 
 namespace CyberBotEscape.Gameplay
 {
-    /// <summary>
-    /// Laser barrier hazard that pulses visually and deals periodic damage
-    /// (25 HP every 1 second) while the player remains inside the beam.
-    /// </summary>
     public class LaserBarrier : MonoBehaviour
     {
         [Header("Damage")]

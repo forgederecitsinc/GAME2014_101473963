@@ -3,9 +3,6 @@ using CyberBotEscape.Player;
 
 namespace CyberBotEscape.Enemies
 {
-    /// <summary>
-    /// Projectile fired by enemies that damages the player on contact.
-    /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     public class EnemyProjectile : MonoBehaviour
     {

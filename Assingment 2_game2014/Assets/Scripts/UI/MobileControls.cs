@@ -3,9 +3,6 @@ using CyberBotEscape.Player;
 
 namespace CyberBotEscape.UI
 {
-    /// <summary>
-    /// Binds the on-screen mobile touch buttons to the PlayerController in the scene.
-    /// </summary>
     public class MobileControls : MonoBehaviour
     {
         [SerializeField] private TouchButton leftButton;

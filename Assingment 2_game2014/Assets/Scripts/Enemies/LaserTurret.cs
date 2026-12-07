@@ -4,10 +4,6 @@ using CyberBotEscape.Core;
 
 namespace CyberBotEscape.Enemies
 {
-    /// <summary>
-    /// Stationary turret enemy: uses detection radius and 2D raycast line-of-sight
-    /// to spot the player and fire projectiles on a cooldown.
-    /// </summary>
     public class LaserTurret : MonoBehaviour, IDamageable
     {
         [Header("Detection & Line of Sight")]

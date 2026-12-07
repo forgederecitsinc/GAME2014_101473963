@@ -3,9 +3,6 @@ using UnityEngine.EventSystems;
 
 namespace CyberBotEscape.Player
 {
-    /// <summary>
-    /// Tracks press/release state for on-screen mobile touch buttons.
-    /// </summary>
     public class TouchButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler
     {
         public bool IsPressed { get; private set; }
