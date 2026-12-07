@@ -11,7 +11,7 @@ namespace CyberBotEscape.Enemies
     {
         [SerializeField] private float speed = 8f;
         [SerializeField] private float lifetime = 3f;
-        [SerializeField] private int damage = 1;
+        [SerializeField] private int damage = 10;
 
         private Rigidbody2D rb;
         private GameObject owner;
