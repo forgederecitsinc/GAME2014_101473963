@@ -13,7 +13,7 @@ namespace CyberBotEscape.Platforms
         [SerializeField] private float floatFrequency = 2f;
 
         [Header("Visuals")]
-        [SerializeField] private string colorHex = "#818CF8";
+        [SerializeField] private string colorHex = "#14B8A6";
 
         private Vector3 startPos;
 

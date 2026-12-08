@@ -42,7 +42,7 @@ namespace CyberBotEscape.Enemies
         private SpriteRenderer spriteRenderer;
         // Store the drone's normal and alert colors
         private Color baseColor = Color.white;
-        private Color alertColor = new Color(1f, 0.25f, 0.15f);
+        private Color alertColor = new Color(0.95f, 0.15f, 0.30f);
         // True while the player is inside the detection radius
         private bool isAlert;
 

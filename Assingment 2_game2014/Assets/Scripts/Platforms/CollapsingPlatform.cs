@@ -16,7 +16,7 @@ namespace CyberBotEscape.Platforms
         [SerializeField] private float shakeIntensity = 0.08f;
 
         [Header("Visuals")]
-        [SerializeField] private string colorHex = "#F59E0B";
+        [SerializeField] private string colorHex = "#94A3B8";
 
         private Vector3 startPos;
         private Collider2D platformCollider;
