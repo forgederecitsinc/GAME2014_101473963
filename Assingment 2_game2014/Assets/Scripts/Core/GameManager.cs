@@ -34,6 +34,17 @@ namespace CyberBotEscape.Core
         public event Action<int> OnScoreChanged;
         public event Action<int, int> OnHealthChanged;
 
+        // Create a GameManager automatically if we start a level scene directly
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void EnsureInstance()
+        {
+            if (Instance == null)
+            {
+                var obj = new GameObject("GameManager");
+                obj.AddComponent<GameManager>();
+            }
+        }
+
         private void Awake()
         {
             // If another GameManager already exists, remove this extra copy
