@@ -15,6 +15,7 @@ namespace CyberBotEscape.Core
         public const string SceneMainMenu = "MainMenu";
         public const string SceneInstructions = "Instructions";
         public const string SceneGameOver = "GameOver";
+        public const string SceneGameWin = "GameWin";
         public const string SceneTestLevel = "TestLevel";
         public const int TotalLevels = 3;
 
@@ -123,12 +124,12 @@ namespace CyberBotEscape.Core
             SceneManager.LoadScene(SceneInstructions);
         }
 
-        // Save whether the level was won and show the Game Over scene
+        // Save whether the level was won and show the GameWin or GameOver scene
         public void EndLevel(bool won)
         {
             LastPlayedSceneName = SceneManager.GetActiveScene().name;
             DidWin = won;
-            SceneManager.LoadScene(SceneGameOver);
+            SceneManager.LoadScene(won ? SceneGameWin : SceneGameOver);
         }
 
         // Add points to the player's score, but only if the amount is positive
