@@ -62,6 +62,7 @@ namespace CyberBotEscape.UI
             if (fillImage != null)
             {
                 fillImage.fillAmount = ratio;
+                fillImage.color = ratio <= 0.35f ? Color.red : Color.green; //flashes red when dangerously low
             }
         }
     }

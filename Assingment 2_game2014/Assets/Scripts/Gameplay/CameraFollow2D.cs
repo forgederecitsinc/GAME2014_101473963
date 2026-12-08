@@ -9,7 +9,7 @@ namespace CyberBotEscape.Gameplay
         // The player transform is the object that the camera follows
         [SerializeField] private Transform target;
         // The camera position is moved by this offset from the player
-        [SerializeField] private Vector3 offset = new Vector3(0f, 1.5f, -10f);
+        [SerializeField] private Vector3 offset = new Vector3(3f, 1.5f, -10f);
         // Higher values make the camera follow faster
         [SerializeField] private float smoothSpeed = 6f;
 
