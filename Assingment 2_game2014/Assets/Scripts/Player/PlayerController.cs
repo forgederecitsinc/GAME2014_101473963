@@ -76,9 +76,12 @@ namespace CyberBotEscape.Player
         private bool isGrounded;
         // Tracks the jump button between frames
         private bool wasJumpPressed;
+        private bool wasGrounded;
+        private Vector3 baseScale;
 
         private void Awake()
         {
+            baseScale = transform.localScale;
             // Set the health when the player first loads into the level
             localHealth = localMaxHealth;
             // Get the Rigidbody2D attached to this player
@@ -152,6 +155,8 @@ namespace CyberBotEscape.Player
                 hasFallen = true;
                 HandleOutOfBounds();
             }
+
+            UpdateAnimation();
         }
 
         private void FixedUpdate()
@@ -164,7 +169,39 @@ namespace CyberBotEscape.Player
         private void Jump()
         {
             rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+            transform.localScale = new Vector3(baseScale.x * 0.85f, baseScale.y * 1.18f, baseScale.z);
             SoundManager.Instance?.PlayJump();
+        }
+
+        // Squash-and-stretch animation for idle breathing, running, jumping, and landing
+        private void UpdateAnimation()
+        {
+            if (isGrounded && !wasGrounded)
+            {
+                // Brief landing squash
+                transform.localScale = new Vector3(baseScale.x * 1.18f, baseScale.y * 0.82f, baseScale.z);
+            }
+            wasGrounded = isGrounded;
+
+            Vector3 targetScale;
+            if (!isGrounded)
+            {
+                targetScale = rb.velocity.y >= 0f
+                    ? new Vector3(baseScale.x * 0.88f, baseScale.y * 1.15f, baseScale.z)
+                    : new Vector3(baseScale.x * 1.06f, baseScale.y * 0.94f, baseScale.z);
+            }
+            else if (Mathf.Abs(moveInput) > 0.01f)
+            {
+                float runPulse = Mathf.Sin(Time.time * 14f) * 0.08f;
+                targetScale = new Vector3(baseScale.x + runPulse, baseScale.y - runPulse, baseScale.z);
+            }
+            else
+            {
+                float idlePulse = Mathf.Sin(Time.time * 3f) * 0.03f;
+                targetScale = new Vector3(baseScale.x + idlePulse, baseScale.y - idlePulse, baseScale.z);
+            }
+
+            transform.localScale = Vector3.Lerp(transform.localScale, targetScale, Time.deltaTime * 12f);
         }
 
         // Assign mobile touch buttons at runtime
