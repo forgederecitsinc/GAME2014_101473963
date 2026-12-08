@@ -15,7 +15,10 @@ namespace CyberBotEscape.Core
         public const string SceneMainMenu = "MainMenu";
         public const string SceneInstructions = "Instructions";
         public const string SceneGameOver = "GameOver";
+        public const string SceneTestLevel = "TestLevel";
         public const int TotalLevels = 3;
+
+        public string LastPlayedSceneName { get; private set; }
 
         [Header("Player Defaults")]
         // The player's health is set to this value at the start of a run
@@ -66,12 +69,30 @@ namespace CyberBotEscape.Core
             // Mathf.Clamp keeps the level number between 1 and 3
             CurrentLevelIndex = Mathf.Clamp(levelIndex, 1, TotalLevels);
             ResetRunStats();
-            SceneManager.LoadScene($"Level{CurrentLevelIndex}");
+
+            string targetScene = $"Level{CurrentLevelIndex}";
+            if (Application.CanStreamedLevelBeLoaded(targetScene))
+            {
+                LastPlayedSceneName = targetScene;
+                SceneManager.LoadScene(targetScene);
+            }
+            else if (Application.CanStreamedLevelBeLoaded(SceneTestLevel))
+            {
+                LastPlayedSceneName = SceneTestLevel;
+                SceneManager.LoadScene(SceneTestLevel);
+            }
         }
 
         // Reload the level that the player is currently playing
         public void RestartCurrentLevel()
         {
+            if (!string.IsNullOrEmpty(LastPlayedSceneName) && Application.CanStreamedLevelBeLoaded(LastPlayedSceneName))
+            {
+                ResetRunStats();
+                SceneManager.LoadScene(LastPlayedSceneName);
+                return;
+            }
+
             StartLevel(CurrentLevelIndex);
         }
 
@@ -105,6 +126,7 @@ namespace CyberBotEscape.Core
         // Save whether the level was won and show the Game Over scene
         public void EndLevel(bool won)
         {
+            LastPlayedSceneName = SceneManager.GetActiveScene().name;
             DidWin = won;
             SceneManager.LoadScene(SceneGameOver);
         }
