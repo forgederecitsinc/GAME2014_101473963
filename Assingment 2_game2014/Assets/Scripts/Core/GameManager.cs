@@ -77,7 +77,7 @@ namespace CyberBotEscape.Core
             }
         }
 
-        public bool HasNextLevel() => CurrentLevelIndex < TotalLevels;
+        public bool HasNextLevel() => CurrentLevelIndex < TotalLevels; //check if there is a next level to load
 
         // Load the main menu scene
         public void LoadMainMenu()
