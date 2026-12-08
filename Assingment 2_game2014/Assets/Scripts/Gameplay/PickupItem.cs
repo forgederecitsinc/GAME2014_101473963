@@ -21,7 +21,7 @@ namespace CyberBotEscape.Gameplay
         // Points added to the score when collected
         [SerializeField] private int scoreValue = 5;
         // Health restored if this is a health pack
-        [SerializeField] private int healAmount = 25;
+        [SerializeField] private int healAmount = 10;
         // How long rapid fire lasts in seconds
         [SerializeField] private float rapidFireDuration = 5f;
 
