@@ -58,6 +58,7 @@ namespace CyberBotEscape.Player
         private int facingDirection = 1;
         // Prevent shots from firing faster than the cooldown
         private float nextFireTime;
+        private float rapidFireUntil;
         // The game ignores damage until this time is reached
         private float invulnerableUntil;
         // Used as a backup health value when no GameManager is present
@@ -264,12 +265,19 @@ namespace CyberBotEscape.Player
             spriteRenderer.color = baseColor;
         }
 
+        // Temporarily halves fire cooldown from a rapid-fire pickup
+        public void ActivateRapidFire(float duration)
+        {
+            rapidFireUntil = Mathf.Max(rapidFireUntil, Time.time + duration);
+        }
+
         // Spawn a projectile moving in the direction the player is facing
         private void Shoot()
         {
             if (projectilePrefab == null) return;
 
-            nextFireTime = Time.time + fireCooldown;
+            float cooldown = Time.time < rapidFireUntil ? fireCooldown * 0.4f : fireCooldown;
+            nextFireTime = Time.time + cooldown;
             Vector3 spawnPos = firePoint != null
                 ? firePoint.position
                 : transform.position + Vector3.right * facingDirection * 0.6f;
