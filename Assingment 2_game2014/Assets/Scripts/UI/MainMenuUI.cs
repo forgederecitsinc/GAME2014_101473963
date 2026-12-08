@@ -11,6 +11,8 @@ namespace CyberBotEscape.UI
         [SerializeField] private GameObject mainPanel;
         // The level selection buttons are stored in this panel
         [SerializeField] private GameObject levelSelectPanel;
+        // The testing controls panel shows keyboard and mobile controls
+        [SerializeField] private GameObject testingControlsPanel;
 
         private void Start()
         {
@@ -30,6 +32,30 @@ namespace CyberBotEscape.UI
         public void OnBackFromLevelSelectClicked()
         {
             ShowMainPanel();
+        }
+
+        // Show the testing controls panel
+        public void OnTestingControlsClicked()
+        {
+            if (mainPanel != null) mainPanel.SetActive(false);
+            if (levelSelectPanel != null) levelSelectPanel.SetActive(false);
+            if (testingControlsPanel != null) testingControlsPanel.SetActive(true);
+        }
+
+        // Return to the main menu from the testing controls panel
+        public void OnBackFromControlsClicked()
+        {
+            ShowMainPanel();
+        }
+
+        // Quit the application (also stops Play mode in the Unity Editor)
+        public void OnExitGameClicked()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
         }
 
         // Open the instructions scene when the Instructions button is clicked
@@ -52,11 +78,12 @@ namespace CyberBotEscape.UI
             }
         }
 
-        // Show the main panel and hide the level selection panel
+        // Show the main panel and hide the other panels
         private void ShowMainPanel()
         {
             if (mainPanel != null) mainPanel.SetActive(true);
             if (levelSelectPanel != null) levelSelectPanel.SetActive(false);
+            if (testingControlsPanel != null) testingControlsPanel.SetActive(false);
         }
     }
 }
