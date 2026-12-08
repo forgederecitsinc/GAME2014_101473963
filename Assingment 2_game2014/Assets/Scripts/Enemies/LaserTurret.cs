@@ -107,6 +107,7 @@ namespace CyberBotEscape.Enemies
 
             // Simple recoil squash animation
             transform.localScale = new Vector3(baseScale.x * recoilScale, baseScale.y * 1.15f, baseScale.z);
+            SoundManager.Instance?.PlayEnemyShoot();
         }
 
         public void TakeDamage(int amount)
@@ -114,6 +115,7 @@ namespace CyberBotEscape.Enemies
             if (amount <= 0) return;
 
             currentHealth -= amount;
+            SoundManager.Instance?.PlayHit();
             if (spriteRenderer != null)
             {
                 StopAllCoroutines();
@@ -122,6 +124,7 @@ namespace CyberBotEscape.Enemies
 
             if (currentHealth <= 0)
             {
+                SoundManager.Instance?.PlayExplosion();
                 if (GameManager.Instance != null)
                 {
                     GameManager.Instance.RegisterEnemyDefeated(scoreReward);

@@ -86,6 +86,7 @@ namespace CyberBotEscape.Gameplay
             }
 
             // Remove the item after it is picked up
+            SoundManager.Instance?.PlayPickup();
             Destroy(gameObject);
         }
     }

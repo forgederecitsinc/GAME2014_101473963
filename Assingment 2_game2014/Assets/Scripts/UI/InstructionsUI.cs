@@ -9,6 +9,7 @@ namespace CyberBotEscape.UI
         // This method runs when the player clicks the Back button
         public void OnBackClicked()
         {
+            SoundManager.Instance?.PlayClick();
             // Make sure the GameManager exists before changing scenes
             if (GameManager.Instance != null)
             {

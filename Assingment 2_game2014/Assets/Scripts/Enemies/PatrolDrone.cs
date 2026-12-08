@@ -137,6 +137,7 @@ namespace CyberBotEscape.Enemies
             if (amount <= 0) return;
 
             currentHealth -= amount;
+            SoundManager.Instance?.PlayHit();
             // Briefly show a hit color on the drone
             if (spriteRenderer != null)
             {
@@ -147,6 +148,7 @@ namespace CyberBotEscape.Enemies
             // Destroy the drone when all of its health is gone
             if (currentHealth <= 0)
             {
+                SoundManager.Instance?.PlayExplosion();
                 if (GameManager.Instance != null)
                 {
                     GameManager.Instance.RegisterEnemyDefeated(scoreReward);

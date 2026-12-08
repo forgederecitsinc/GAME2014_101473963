@@ -164,6 +164,7 @@ namespace CyberBotEscape.Player
         private void Jump()
         {
             rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+            SoundManager.Instance?.PlayJump();
         }
 
         // Assign mobile touch buttons at runtime
@@ -190,6 +191,8 @@ namespace CyberBotEscape.Player
                 float pushDir = transform.position.x >= sourcePosition.x ? 1f : -1f;
                 rb.velocity = new Vector2(pushDir * knockbackForce.x, knockbackForce.y);
             }
+
+            SoundManager.Instance?.PlayHit();
 
             if (spriteRenderer != null)
             {
@@ -231,6 +234,7 @@ namespace CyberBotEscape.Player
         // Instantly defeat the player (used by lethal hazards like spikes)
         public void Kill()
         {
+            SoundManager.Instance?.PlayExplosion();
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.DamagePlayer(GameManager.Instance.MaxHealth);
@@ -288,6 +292,7 @@ namespace CyberBotEscape.Player
             {
                 projectile.Initialize(new Vector2(facingDirection, 0f), gameObject);
             }
+            SoundManager.Instance?.PlayShoot();
         }
 
         // Check for colliders inside the ground check circle

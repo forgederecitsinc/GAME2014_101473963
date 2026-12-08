@@ -62,6 +62,7 @@ namespace CyberBotEscape.UI
         // Load the next level
         public void OnNextLevelClicked()
         {
+            SoundManager.Instance?.PlayClick();
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.LoadNextLevel();
@@ -71,6 +72,7 @@ namespace CyberBotEscape.UI
         // Replay the same level again
         public void OnPlayAgainClicked()
         {
+            SoundManager.Instance?.PlayClick();
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.RestartCurrentLevel();
@@ -80,6 +82,7 @@ namespace CyberBotEscape.UI
         // Return to the main menu
         public void OnMainMenuClicked()
         {
+            SoundManager.Instance?.PlayClick();
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.LoadMainMenu();

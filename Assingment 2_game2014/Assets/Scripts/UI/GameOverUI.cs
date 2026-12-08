@@ -51,6 +51,7 @@ namespace CyberBotEscape.UI
         // Restart the level the player just lost on
         public void OnPlayAgainClicked()
         {
+            SoundManager.Instance?.PlayClick();
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.RestartCurrentLevel();
@@ -60,6 +61,7 @@ namespace CyberBotEscape.UI
         // Go back to the main menu
         public void OnMainMenuClicked()
         {
+            SoundManager.Instance?.PlayClick();
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.LoadMainMenu();

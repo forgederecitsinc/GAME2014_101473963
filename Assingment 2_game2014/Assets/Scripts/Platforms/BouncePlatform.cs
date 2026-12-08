@@ -1,4 +1,5 @@
 using UnityEngine;
+using CyberBotEscape.Core;
 
 namespace CyberBotEscape.Platforms
 {
@@ -39,6 +40,7 @@ namespace CyberBotEscape.Platforms
             {
                 rb.velocity = new Vector2(rb.velocity.x, bounceForce);
                 transform.localScale = new Vector3(baseScale.x * 1.15f, baseScale.y * squashFactor, baseScale.z);
+                SoundManager.Instance?.PlayBounce();
             }
         }
 

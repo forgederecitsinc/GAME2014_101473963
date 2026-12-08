@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using CyberBotEscape.Core;
 
 namespace CyberBotEscape.Platforms
 {
@@ -55,6 +56,7 @@ namespace CyberBotEscape.Platforms
 
             // Collapse by disabling collider and renderer
             transform.position = startPos;
+            SoundManager.Instance?.PlayCollapse();
             if (platformCollider != null) platformCollider.enabled = false;
             if (spriteRenderer != null) spriteRenderer.enabled = false;
 

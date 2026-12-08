@@ -35,6 +35,7 @@ namespace CyberBotEscape.Gameplay
             if (triggered || !other.CompareTag("Player")) return;
 
             triggered = true;
+            SoundManager.Instance?.PlayWin();
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.EndLevel(true);

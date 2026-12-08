@@ -180,6 +180,7 @@ namespace CyberBotEscape.Enemies
             if (amount <= 0) return;
 
             currentHealth -= amount;
+            SoundManager.Instance?.PlayHit();
             if (spriteRenderer != null)
             {
                 StopAllCoroutines();
@@ -189,6 +190,7 @@ namespace CyberBotEscape.Enemies
             // Destroy the bot and give score if health reaches 0
             if (currentHealth <= 0)
             {
+                SoundManager.Instance?.PlayExplosion();
                 if (GameManager.Instance != null)
                 {
                     GameManager.Instance.RegisterEnemyDefeated(scoreReward);
