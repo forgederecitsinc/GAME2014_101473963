@@ -44,11 +44,11 @@ namespace CyberBotEscape.Platforms
             targetPos = startPos + offset;
         }
 
-        private void Update()
+        private void FixedUpdate()
         {
             Vector3 previousPos = transform.position;
             Vector3 destination = movingToTarget ? targetPos : startPos;
-            transform.position = Vector3.MoveTowards(transform.position, destination, moveSpeed * Time.deltaTime);
+            transform.position = Vector3.MoveTowards(transform.position, destination, moveSpeed * Time.fixedDeltaTime);
 
             if (rider != null)
             {
