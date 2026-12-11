@@ -51,6 +51,7 @@ namespace CyberBotEscape.Player
         private Rigidbody2D rb;
         // The SpriteRenderer lets the script flip and change the player sprite
         private SpriteRenderer spriteRenderer;
+        private Animator animator;
         // Store the player's normal color so it can be restored after damage
         private Color baseColor = Color.white;
         private float moveInput;
@@ -87,6 +88,7 @@ namespace CyberBotEscape.Player
             // Get the Rigidbody2D attached to this player
             rb = GetComponent<Rigidbody2D>();
             spriteRenderer = GetComponent<SpriteRenderer>();
+            animator = GetComponent<Animator>();
             if (spriteRenderer != null)
             {
                 baseColor = spriteRenderer.color;
@@ -173,9 +175,17 @@ namespace CyberBotEscape.Player
             SoundManager.Instance?.PlayJump();
         }
 
-        // Squash-and-stretch animation for idle breathing, running, jumping, and landing
+        // Update Animator parameters or fallback squash-and-stretch animation
         private void UpdateAnimation()
         {
+            if (animator != null && animator.runtimeAnimatorController != null)
+            {
+                animator.SetFloat("Speed", Mathf.Abs(moveInput));
+                animator.SetBool("IsGrounded", isGrounded);
+                animator.SetFloat("VelocityY", rb.velocity.y);
+                return;
+            }
+
             if (isGrounded && !wasGrounded)
             {
                 // Brief landing squash
