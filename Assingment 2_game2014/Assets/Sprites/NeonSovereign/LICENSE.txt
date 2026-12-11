@@ -1,0 +1,15 @@
+Neon Sovereign — Free Pixel Art Sidescroller Kit - License
+Copyright (c) 2026 SiriusForge. All artwork is original.
+
+You MAY:
+- Use these assets in unlimited personal and commercial projects (games, apps, videos, streams, prototypes, game jams).
+- Modify, recolor, resize and combine them with other assets.
+- Ship them inside compiled/packed builds of your project.
+
+You MAY NOT:
+- Resell, redistribute, sublicense or share the assets (original or modified) as standalone files or as part of another asset pack, font pack, template or marketplace listing.
+- Claim the original assets as your own creation.
+- Use the assets in trademarks or logos.
+
+Credit is appreciated but not required: "Assets by SiriusForge".
+The assets are provided "as is", without warranty of any kind.
