@@ -8,7 +8,7 @@ public class PlayerHealth : MonoBehaviour
 {
     [Header("Health Settings")]
     // Maximum health, time protected after damage, and the resulting knockback strength.
-    public int maxHealth = 3;
+    public int maxHealth = 10;
     public float invulnerabilityTime = 1f;
     public float knockbackForce = 7f;
 
