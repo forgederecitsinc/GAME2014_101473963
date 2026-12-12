@@ -80,6 +80,9 @@ namespace CyberBotEscape.Player
         private bool wasGrounded;
         private Vector3 baseScale;
 
+        private int maxJumps = 2;
+        private int jumpsRemaining;
+
         private void Awake()
         {
             baseScale = transform.localScale;
@@ -142,6 +145,17 @@ namespace CyberBotEscape.Player
             if ((touchJumpTriggered || keyJumpTriggered) && isGrounded)
             {
                 Jump();
+            }
+
+            //jump once when in air
+            if (isGrounded && rb.velocity.y <= 0.01f)
+            {
+                jumpsRemaining = maxJumps;
+            }
+            else if ((touchJumpTriggered || keyJumpTriggered) && jumpsRemaining > 0)
+            {
+                Jump();
+                jumpsRemaining--;
             }
 
             // Shoot in the direction the player is facing when pressing E or the shoot touch button
